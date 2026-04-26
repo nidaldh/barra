@@ -1,0 +1,134 @@
+{
+  "App": {
+    "name": "بَرّة",
+    "tagline": "أراضٍ للإيجار اليومي في الأردن"
+  },
+  "Nav": {
+    "browse": "تصفح الأراضي",
+    "listMyLand": "اعرض أرضك",
+    "dashboard": "لوحة التحكم",
+    "login": "تسجيل دخول",
+    "logout": "تسجيل خروج",
+    "switchToEnglish": "English"
+  },
+  "Home": {
+    "title": "أراضٍ متاحة على الخريطة",
+    "subtitle": "اختر أرضاً، حدد التاريخ، اطلب الحجز",
+    "filters": {
+      "city": "المدينة",
+      "priceMin": "أقل سعر/يوم (د.أ)",
+      "priceMax": "أعلى سعر/يوم (د.أ)",
+      "dateFrom": "من تاريخ",
+      "dateTo": "إلى تاريخ",
+      "apply": "تطبيق",
+      "reset": "إعادة تعيين"
+    },
+    "noResults": "لا توجد نتائج تطابق البحث"
+  },
+  "Listing": {
+    "perDay": "د.أ/يوم",
+    "area": "المساحة",
+    "dunum": "دونم",
+    "m2": "م²",
+    "maxPersons": "الحد الأقصى",
+    "persons": "أشخاص",
+    "rules": "شروط الاستخدام",
+    "amenities": "المرافق",
+    "description": "الوصف",
+    "location": "الموقع"
+  },
+  "Amenities": {
+    "electricity": "كهرباء",
+    "water": "ماء",
+    "bathroom": "حمام",
+    "shade": "مظلات",
+    "parking": "موقف سيارات",
+    "road_access": "وصول طريق"
+  },
+  "Booking": {
+    "request": "طلب حجز",
+    "name": "الاسم الكامل",
+    "phone": "رقم الواتساب",
+    "phonePlaceholder": "+962...",
+    "from": "من",
+    "to": "إلى",
+    "note": "ملاحظات (اختياري)",
+    "submit": "إرسال الطلب",
+    "success": "تم إرسال طلبك. ستصلك رسالة واتساب فيها رابط لمتابعة الحالة.",
+    "errors": {
+      "datesUnavailable": "هذه التواريخ محجوزة. اختر تواريخ أخرى.",
+      "invalidPhone": "رقم الهاتف غير صحيح",
+      "required": "هذا الحقل مطلوب"
+    },
+    "status": {
+      "requested": "بانتظار الموافقة",
+      "approved": "مقبول",
+      "rejected": "مرفوض",
+      "cancelled": "ملغي"
+    }
+  },
+  "Login": {
+    "title": "تسجيل دخول لأصحاب الأراضي",
+    "phoneLabel": "رقم الواتساب",
+    "phonePlaceholder": "+962...",
+    "send": "إرسال كود التحقق",
+    "codeLabel": "كود التحقق",
+    "codePlaceholder": "6 أرقام",
+    "verify": "تحقق",
+    "resend": "إعادة الإرسال",
+    "errors": {
+      "invalidPhone": "رقم الهاتف غير صحيح",
+      "invalidCode": "الكود غير صحيح أو منتهي",
+      "tooManyAttempts": "محاولات كثيرة. حاول لاحقاً."
+    }
+  },
+  "Dashboard": {
+    "title": "لوحة التحكم",
+    "myListings": "إعلاناتي",
+    "incomingRequests": "طلبات الحجز",
+    "newListing": "إعلان جديد",
+    "noListings": "ما عندك إعلانات بعد. ابدأ بإنشاء واحد.",
+    "noRequests": "ما في طلبات حالياً.",
+    "approve": "موافقة",
+    "reject": "رفض",
+    "pending": "بانتظار",
+    "actions": "الإجراءات"
+  },
+  "ListingForm": {
+    "create": "إعلان جديد",
+    "edit": "تعديل الإعلان",
+    "name": "اسم الإعلان",
+    "description": "الوصف",
+    "rules": "شروط الاستخدام",
+    "city": "المدينة",
+    "dailyPrice": "السعر اليومي (د.أ)",
+    "areaValue": "المساحة",
+    "areaUnit": "الوحدة",
+    "maxPersons": "الحد الأقصى للأشخاص",
+    "amenities": "المرافق المتوفرة",
+    "photos": "الصور",
+    "photosHint": "اسحب لإعادة الترتيب",
+    "uploadPhoto": "رفع صورة",
+    "pin": "حدد موقع الأرض على الخريطة (اضغط على الخريطة)",
+    "polygon": "ارسم حدود الأرض (اختياري)",
+    "publish": "نشر",
+    "saveDraft": "حفظ كمسودة",
+    "unpublish": "إلغاء النشر",
+    "saving": "جارٍ الحفظ..."
+  },
+  "BookingStatus": {
+    "title": "حالة طلب الحجز",
+    "land": "الأرض",
+    "dates": "التواريخ",
+    "status": "الحالة"
+  },
+  "Common": {
+    "loading": "جارٍ التحميل...",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "back": "رجوع",
+    "currency": "د.أ"
+  }
+}

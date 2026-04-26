@@ -1,0 +1,134 @@
+{
+  "App": {
+    "name": "Barra",
+    "tagline": "Daily land rentals in Jordan"
+  },
+  "Nav": {
+    "browse": "Browse lands",
+    "listMyLand": "List my land",
+    "dashboard": "Dashboard",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "switchToEnglish": "العربية"
+  },
+  "Home": {
+    "title": "Available lands on the map",
+    "subtitle": "Pick a land, choose a date, request a booking",
+    "filters": {
+      "city": "City",
+      "priceMin": "Min price/day (JOD)",
+      "priceMax": "Max price/day (JOD)",
+      "dateFrom": "From",
+      "dateTo": "To",
+      "apply": "Apply",
+      "reset": "Reset"
+    },
+    "noResults": "No listings match your search"
+  },
+  "Listing": {
+    "perDay": "JOD/day",
+    "area": "Area",
+    "dunum": "dunum",
+    "m2": "m²",
+    "maxPersons": "Max",
+    "persons": "persons",
+    "rules": "Rules",
+    "amenities": "Amenities",
+    "description": "Description",
+    "location": "Location"
+  },
+  "Amenities": {
+    "electricity": "Electricity",
+    "water": "Water",
+    "bathroom": "Bathroom",
+    "shade": "Shade",
+    "parking": "Parking",
+    "road_access": "Road access"
+  },
+  "Booking": {
+    "request": "Request booking",
+    "name": "Full name",
+    "phone": "WhatsApp number",
+    "phonePlaceholder": "+962...",
+    "from": "From",
+    "to": "To",
+    "note": "Notes (optional)",
+    "submit": "Send request",
+    "success": "Your request has been sent. You'll receive a WhatsApp message with a link to track the status.",
+    "errors": {
+      "datesUnavailable": "These dates are already booked. Pick different dates.",
+      "invalidPhone": "Invalid phone number",
+      "required": "This field is required"
+    },
+    "status": {
+      "requested": "Pending approval",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    }
+  },
+  "Login": {
+    "title": "Sign in for landowners",
+    "phoneLabel": "WhatsApp number",
+    "phonePlaceholder": "+962...",
+    "send": "Send verification code",
+    "codeLabel": "Verification code",
+    "codePlaceholder": "6 digits",
+    "verify": "Verify",
+    "resend": "Resend",
+    "errors": {
+      "invalidPhone": "Invalid phone number",
+      "invalidCode": "Code is wrong or expired",
+      "tooManyAttempts": "Too many attempts. Try again later."
+    }
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "myListings": "My listings",
+    "incomingRequests": "Booking requests",
+    "newListing": "New listing",
+    "noListings": "No listings yet. Create your first one.",
+    "noRequests": "No requests yet.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "pending": "Pending",
+    "actions": "Actions"
+  },
+  "ListingForm": {
+    "create": "New listing",
+    "edit": "Edit listing",
+    "name": "Listing name",
+    "description": "Description",
+    "rules": "Usage rules",
+    "city": "City",
+    "dailyPrice": "Daily price (JOD)",
+    "areaValue": "Area",
+    "areaUnit": "Unit",
+    "maxPersons": "Max persons",
+    "amenities": "Available amenities",
+    "photos": "Photos",
+    "photosHint": "Drag to reorder",
+    "uploadPhoto": "Upload photo",
+    "pin": "Pick the land's location on the map (tap to place pin)",
+    "polygon": "Draw the land boundary (optional)",
+    "publish": "Publish",
+    "saveDraft": "Save as draft",
+    "unpublish": "Unpublish",
+    "saving": "Saving..."
+  },
+  "BookingStatus": {
+    "title": "Booking status",
+    "land": "Land",
+    "dates": "Dates",
+    "status": "Status"
+  },
+  "Common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "currency": "JOD"
+  }
+}
