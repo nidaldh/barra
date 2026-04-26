@@ -53,10 +53,9 @@ export interface Database {
           max_persons: number | null;
           amenities: string[];
           city: string | null;
-          /** PostGIS geography(point, 4326) — treated as opaque string */
-          pin: unknown;
-          /** PostGIS geography(polygon, 4326) — treated as opaque string */
-          boundary: unknown | null;
+          pin_lat: number;
+          pin_lng: number;
+          boundary_points: Array<{ lat: number; lng: number }> | null;
           status: ListingStatus;
           created_at: string;
           updated_at: string;
@@ -73,8 +72,9 @@ export interface Database {
           max_persons?: number | null;
           amenities?: string[];
           city?: string | null;
-          pin: unknown;
-          boundary?: unknown | null;
+          pin_lat: number;
+          pin_lng: number;
+          boundary_points?: Array<{ lat: number; lng: number }> | null;
           status?: ListingStatus;
         };
         Update: Partial<Database["public"]["Tables"]["listings"]["Insert"]>;
