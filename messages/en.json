@@ -7,20 +7,30 @@
     "browse": "Browse lands",
     "listMyLand": "List my land",
     "dashboard": "Dashboard",
+    "bookings": "Requests",
     "login": "Sign in",
     "logout": "Sign out",
     "switchToEnglish": "العربية",
-    "switchLang": "العربية"
+    "switchLang": "ع"
   },
   "Home": {
     "title": "Available lands on the map",
     "subtitle": "Pick a land, choose a date, request a booking",
+    "results": "lands available",
+    "sortNearest": "Sort: Nearest",
+    "viewSplit": "Map",
+    "viewList": "List",
+    "viewGrid": "Grid",
     "filters": {
       "city": "City",
       "priceMin": "Min price/day (JOD)",
       "priceMax": "Max price/day (JOD)",
       "dateFrom": "From",
       "dateTo": "To",
+      "dates": "Dates",
+      "price": "Price",
+      "people": "People",
+      "amenities": "Amenities",
       "apply": "Apply",
       "reset": "Reset"
     },
@@ -28,6 +38,7 @@
   },
   "Listing": {
     "perDay": "JOD/day",
+    "perDayShort": "JOD",
     "area": "Area",
     "dunum": "dunum",
     "m2": "m²",
@@ -36,7 +47,17 @@
     "rules": "Rules",
     "amenities": "Amenities",
     "description": "Description",
-    "location": "Location"
+    "location": "Location",
+    "availability": "Availability",
+    "reviews": "reviews",
+    "bookRequest": "Request booking",
+    "nothingCharged": "Nothing charged yet",
+    "days": "days",
+    "total": "Total",
+    "pickDates": "Pick dates from the calendar",
+    "allPhotos": "All photos",
+    "landIn": "Land in",
+    "rentalHours": "Daily · 8am → 8pm"
   },
   "Amenities": {
     "electricity": "Electricity",
@@ -45,6 +66,10 @@
     "shade": "Shade",
     "parking": "Parking",
     "road_access": "Road access"
+  },
+  "Calendar": {
+    "booked": "Booked",
+    "today": "Today"
   },
   "Booking": {
     "request": "Request booking",
@@ -56,6 +81,8 @@
     "note": "Notes (optional)",
     "submit": "Send request",
     "success": "Your request has been sent. You'll receive a WhatsApp message with a link to track the status.",
+    "contactOwner": "Contact owner",
+    "browseOther": "Browse other lands",
     "errors": {
       "datesUnavailable": "These dates are already booked. Pick different dates.",
       "invalidPhone": "Invalid phone number",
@@ -71,13 +98,16 @@
   },
   "Login": {
     "title": "Sign in for landowners",
+    "subtitle": "We send a verification code via WhatsApp",
     "phoneLabel": "WhatsApp number",
     "phonePlaceholder": "+962...",
     "send": "Send verification code",
     "codeLabel": "Verification code",
     "codePlaceholder": "6 digits",
+    "codeSentTo": "Code sent to",
     "verify": "Verify",
     "resend": "Resend",
+    "changeNumber": "Change number",
     "errors": {
       "invalidPhone": "Invalid phone number",
       "invalidCode": "Code is wrong or expired",
@@ -94,7 +124,37 @@
     "approve": "Approve",
     "reject": "Reject",
     "pending": "Pending",
-    "actions": "Actions"
+    "actions": "Actions",
+    "published": "Live",
+    "draft": "Draft",
+    "views": "views",
+    "edit": "Edit",
+    "kpi": {
+      "views": "Views (30d)",
+      "bookings": "Bookings",
+      "revenue": "Revenue",
+      "approvalRate": "Approval rate"
+    },
+    "urgency": {
+      "title": "requests need your decision",
+      "subtitle": "Owners usually respond within 2 hours",
+      "cta": "Review now"
+    },
+    "layout": {
+      "cards": "Cards",
+      "table": "Table",
+      "split": "Split"
+    },
+    "errors": {
+      "datesConflict": "These dates are already booked.",
+      "general": "Something went wrong. Please try again."
+    },
+    "filter": {
+      "all": "All",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
   },
   "ListingForm": {
     "create": "New listing",
@@ -116,13 +176,47 @@
     "publish": "Publish",
     "saveDraft": "Save as draft",
     "unpublish": "Unpublish",
-    "saving": "Saving..."
+    "saving": "Saving...",
+    "photosAfterPublish": "Photos can be added after publishing",
+    "wizard": {
+      "step1": "01",
+      "step2": "02",
+      "step3": "03",
+      "step4": "04",
+      "basics": "Basics",
+      "amenitiesArea": "Details",
+      "location": "Location",
+      "publish": "Publish"
+    },
+    "backToDashboard": "Back to dashboard",
+    "fourSteps": "Four quick steps",
+    "readyToPublish": "Ready to publish",
+    "editLater": "You can edit anything later.",
+    "summary": "Summary",
+    "pinLocation": "Pin the land's location",
+    "pinHint": "Tap to drop a pin, then draw the boundary (optional).",
+    "addPhoto": "Add photo",
+    "previous": "Previous",
+    "next": "Next"
   },
   "BookingStatus": {
     "title": "Booking status",
     "land": "Land",
     "dates": "Dates",
-    "status": "Status"
+    "status": "Status",
+    "renter": "Renter",
+    "pricePerDay": "Price / day",
+    "waitingOwner": "Waiting for owner",
+    "approved": "Your booking is approved",
+    "waitingDesc": "Owners usually respond within 2 hours.",
+    "approvedDesc": "Contact the owner on WhatsApp to finalize.",
+    "step": {
+      "submitted": "Submitted",
+      "review": "Under review",
+      "decision": "Owner decision"
+    },
+    "createdAt": "Requested on",
+    "renterName": "Renter"
   },
   "Common": {
     "loading": "Loading...",
@@ -131,6 +225,9 @@
     "edit": "Edit",
     "delete": "Delete",
     "back": "Back",
-    "currency": "JOD"
+    "backToResults": "Back to results",
+    "currency": "JOD",
+    "listMyLand": "List my land",
+    "signIn": "Sign in"
   }
 }

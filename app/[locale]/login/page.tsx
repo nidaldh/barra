@@ -1,6 +1,7 @@
-import { setRequestLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import LoginForm from "./LoginForm";
+import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import LoginForm from './LoginForm';
+import TopNav from '@/components/UI/TopNav';
 
 export default async function LoginPage({
   params,
@@ -9,19 +10,33 @@ export default async function LoginPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("Login");
+  const t = await getTranslations('Login');
 
   return (
-    <main className="flex-1 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
-        <Link
-          href="/"
-          className="mb-4 block text-sm text-stone-500 hover:text-stone-700"
-        >
-          ← Barra
-        </Link>
-        <h1 className="mb-6 text-xl font-semibold">{t("title")}</h1>
-        <LoginForm />
+    <main style={{ background: 'var(--cream)', minHeight: '100vh' }}>
+      <TopNav role="renter" />
+      <div className="flex items-center justify-center px-5 py-12 min-h-[calc(100vh-56px)]">
+        <div className="w-full max-w-sm">
+          {/* Header */}
+          <div className="text-center mb-6">
+            <div className="text-xs uppercase tracking-widest mb-2" style={{ fontFamily: 'var(--font-mono)', color: 'var(--olive-deep)' }}>
+              للأعضاء
+            </div>
+            <h1 className="text-3xl font-bold" style={{ color: 'var(--ink)' }}>{t('title')}</h1>
+            <p className="text-sm mt-2" style={{ color: 'var(--stone)' }}>{t('subtitle')}</p>
+          </div>
+
+          {/* Card */}
+          <div className="rounded-xl p-6" style={{ background: 'var(--paper)', border: '1px solid var(--line)', boxShadow: 'var(--shadow-sm)' }}>
+            <LoginForm />
+          </div>
+
+          <div className="text-center mt-4">
+            <Link href="/" className="text-xs" style={{ color: 'var(--stone)' }}>
+              ← Barra
+            </Link>
+          </div>
+        </div>
       </div>
     </main>
   );

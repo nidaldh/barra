@@ -1,8 +1,9 @@
-import { setRequestLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { fetchPublishedListings } from "@/lib/listings/fetch";
-import FilterBar from "./FilterBar";
-import HomeClient from "./HomeClient";
+import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { fetchPublishedListings } from '@/lib/listings/fetch';
+import { createServer } from '@/lib/supabase/server';
+import FilterBar from './FilterBar';
+import HomeClient from './HomeClient';
+import TopNav from '@/components/UI/TopNav';
 
 export default async function HomePage({
   params,
@@ -17,70 +18,50 @@ export default async function HomePage({
 
   const sp = await searchParams;
 
-  function getString(
-    val: string | string[] | undefined,
-  ): string | undefined {
+  function getString(val: string | string[] | undefined): string | undefined {
     if (!val) return undefined;
     return Array.isArray(val) ? val[0] : val;
   }
 
-  const cityParam = getString(sp.city);
+  const cityParam    = getString(sp.city);
   const priceMinParam = getString(sp.priceMin);
   const priceMaxParam = getString(sp.priceMax);
   const dateFromParam = getString(sp.dateFrom);
-  const dateToParam = getString(sp.dateTo);
+  const dateToParam   = getString(sp.dateTo);
 
-  const listings = await fetchPublishedListings({
-    city: cityParam,
-    priceMin: priceMinParam ? parseFloat(priceMinParam) : undefined,
-    priceMax: priceMaxParam ? parseFloat(priceMaxParam) : undefined,
-    dateFrom: dateFromParam,
-    dateTo: dateToParam,
-  });
+  const [listings, supabase] = await Promise.all([
+    fetchPublishedListings({
+      city: cityParam,
+      priceMin: priceMinParam ? parseFloat(priceMinParam) : undefined,
+      priceMax: priceMaxParam ? parseFloat(priceMaxParam) : undefined,
+      dateFrom: dateFromParam,
+      dateTo: dateToParam,
+    }),
+    createServer(),
+  ]);
+
+  const { data: { user } } = await supabase.auth.getUser();
+  const role = user ? 'owner' : 'renter';
 
   return (
-    <main className="flex-1 flex flex-col bg-stone-50">
-      {/* Header */}
-      <header className="border-b border-stone-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="font-bold text-xl text-emerald-700">
-            {t("App.name")}
-          </Link>
-          <nav className="flex items-center gap-4 text-sm">
-            <Link href="/login" className="text-stone-700 hover:text-stone-900">
-              {t("Nav.login")}
-            </Link>
-            <Link
-              href="/dashboard/listings/new"
-              className="rounded-md bg-emerald-600 px-3 py-1.5 text-white hover:bg-emerald-700"
-            >
-              {t("Nav.listMyLand")}
-            </Link>
-          </nav>
-        </div>
-      </header>
+    <main className="flex-1 flex flex-col" style={{ background: 'var(--cream)' }}>
+      <TopNav role={role} currentPage="home" />
 
       {/* Title + subtitle */}
-      <div className="mx-auto max-w-6xl w-full px-4 pt-5 pb-2 bg-stone-50">
-        <h1 className="text-2xl font-bold mb-1">{t("Home.title")}</h1>
-        <p className="text-stone-600 text-sm">{t("Home.subtitle")}</p>
+      <div className="mx-auto max-w-[1400px] w-full px-5 pt-4 pb-2">
+        <h1 className="text-2xl font-bold mb-1" style={{ color: 'var(--ink)' }}>{t('Home.title')}</h1>
+        <p className="text-sm" style={{ color: 'var(--stone)' }}>{t('Home.subtitle')}</p>
       </div>
 
-      {/* Filter bar */}
-      <div>
-        <FilterBar
-          initialCity={cityParam ?? ""}
-          initialPriceMin={priceMinParam ?? ""}
-          initialPriceMax={priceMaxParam ?? ""}
-          initialDateFrom={dateFromParam ?? ""}
-          initialDateTo={dateToParam ?? ""}
-        />
-      </div>
+      <FilterBar
+        initialCity={cityParam ?? ''}
+        initialPriceMin={priceMinParam ?? ''}
+        initialPriceMax={priceMaxParam ?? ''}
+        initialDateFrom={dateFromParam ?? ''}
+        initialDateTo={dateToParam ?? ''}
+      />
 
-      {/* Main split layout */}
-      <div className="mx-auto max-w-6xl w-full">
-        <HomeClient listings={listings} />
-      </div>
+      <HomeClient listings={listings} />
     </main>
   );
 }

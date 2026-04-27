@@ -3,8 +3,13 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+
+if (typeof window !== "undefined") {
+  (window as any).L = L;
+  require("leaflet-draw");
+}
+
 import "leaflet-draw/dist/leaflet.draw.css";
-import "leaflet-draw";
 
 // Leaflet icon fix
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;

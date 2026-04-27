@@ -3,6 +3,12 @@
 import { useEffect, useMemo, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+
+if (typeof window !== "undefined") {
+  (window as any).L = L;
+  require("leaflet-draw");
+}
+
 import "leaflet-draw/dist/leaflet.draw.css";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 

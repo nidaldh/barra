@@ -39,7 +39,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={dir} className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-stone-50 text-stone-900 font-sans">
+      <body className="min-h-full flex flex-col">
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>

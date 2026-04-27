@@ -7,27 +7,38 @@
     "browse": "تصفح الأراضي",
     "listMyLand": "اعرض أرضك",
     "dashboard": "لوحة التحكم",
+    "bookings": "طلبات الحجز",
     "login": "تسجيل دخول",
     "logout": "تسجيل خروج",
     "switchToEnglish": "English",
-    "switchLang": "English"
+    "switchLang": "EN"
   },
   "Home": {
     "title": "أراضٍ متاحة على الخريطة",
     "subtitle": "اختر أرضاً، حدد التاريخ، اطلب الحجز",
+    "results": "أرض متاحة",
+    "sortNearest": "ترتيب: الأقرب",
+    "viewSplit": "الخريطة",
+    "viewList": "قائمة",
+    "viewGrid": "شبكة",
     "filters": {
       "city": "المدينة",
       "priceMin": "أقل سعر/يوم (د.أ)",
       "priceMax": "أعلى سعر/يوم (د.أ)",
       "dateFrom": "من تاريخ",
       "dateTo": "إلى تاريخ",
+      "dates": "التواريخ",
+      "price": "السعر",
+      "people": "الأشخاص",
+      "amenities": "المرافق",
       "apply": "تطبيق",
-      "reset": "إعادة تعيين"
+      "reset": "مسح"
     },
     "noResults": "لا توجد نتائج تطابق البحث"
   },
   "Listing": {
     "perDay": "د.أ/يوم",
+    "perDayShort": "د.أ",
     "area": "المساحة",
     "dunum": "دونم",
     "m2": "م²",
@@ -36,7 +47,17 @@
     "rules": "شروط الاستخدام",
     "amenities": "المرافق",
     "description": "الوصف",
-    "location": "الموقع"
+    "location": "الموقع",
+    "availability": "التوفر",
+    "reviews": "مراجعة",
+    "bookRequest": "اطلب الحجز",
+    "nothingCharged": "لا يتم خصم أي مبلغ الآن",
+    "days": "يوم",
+    "total": "المجموع",
+    "pickDates": "اختر التواريخ من التقويم",
+    "allPhotos": "كل الصور",
+    "landIn": "أرض في",
+    "rentalHours": "يومي · ٨ ص → ٨ م"
   },
   "Amenities": {
     "electricity": "كهرباء",
@@ -45,6 +66,10 @@
     "shade": "مظلات",
     "parking": "موقف سيارات",
     "road_access": "وصول طريق"
+  },
+  "Calendar": {
+    "booked": "محجوز",
+    "today": "اليوم"
   },
   "Booking": {
     "request": "طلب حجز",
@@ -56,6 +81,8 @@
     "note": "ملاحظات (اختياري)",
     "submit": "إرسال الطلب",
     "success": "تم إرسال طلبك. ستصلك رسالة واتساب فيها رابط لمتابعة الحالة.",
+    "contactOwner": "تواصل مع المالك",
+    "browseOther": "تصفح أراضٍ أخرى",
     "errors": {
       "datesUnavailable": "هذه التواريخ محجوزة. اختر تواريخ أخرى.",
       "invalidPhone": "رقم الهاتف غير صحيح",
@@ -70,14 +97,17 @@
     }
   },
   "Login": {
-    "title": "تسجيل دخول لأصحاب الأراضي",
+    "title": "ادخل لإدارة أراضيك",
+    "subtitle": "نرسل لك كود تحقق على واتساب",
     "phoneLabel": "رقم الواتساب",
     "phonePlaceholder": "+962...",
-    "send": "إرسال كود التحقق",
+    "send": "أرسل كود التحقق",
     "codeLabel": "كود التحقق",
     "codePlaceholder": "6 أرقام",
+    "codeSentTo": "أدخلنا الكود إلى",
     "verify": "تحقق",
     "resend": "إعادة الإرسال",
+    "changeNumber": "تغيير الرقم",
     "errors": {
       "invalidPhone": "رقم الهاتف غير صحيح",
       "invalidCode": "الكود غير صحيح أو منتهي",
@@ -94,7 +124,37 @@
     "approve": "موافقة",
     "reject": "رفض",
     "pending": "بانتظار",
-    "actions": "الإجراءات"
+    "actions": "الإجراءات",
+    "published": "منشور",
+    "draft": "مسودة",
+    "views": "زيارة",
+    "edit": "تعديل",
+    "kpi": {
+      "views": "الزيارات (٣٠ يوم)",
+      "bookings": "الحجوزات",
+      "revenue": "الإيرادات",
+      "approvalRate": "معدل الموافقة"
+    },
+    "urgency": {
+      "title": "طلبات بانتظار قرارك",
+      "subtitle": "عادةً يستجيب المالك خلال ساعتين",
+      "cta": "راجع الطلبات"
+    },
+    "layout": {
+      "cards": "بطاقات",
+      "table": "جدول",
+      "split": "مقسوم"
+    },
+    "errors": {
+      "datesConflict": "التواريخ محجوزة بالفعل.",
+      "general": "حدث خطأ. حاول مجدداً."
+    },
+    "filter": {
+      "all": "الكل",
+      "pending": "بانتظار",
+      "approved": "مقبولة",
+      "rejected": "مرفوضة"
+    }
   },
   "ListingForm": {
     "create": "إعلان جديد",
@@ -116,13 +176,47 @@
     "publish": "نشر",
     "saveDraft": "حفظ كمسودة",
     "unpublish": "إلغاء النشر",
-    "saving": "جارٍ الحفظ..."
+    "saving": "جارٍ الحفظ...",
+    "photosAfterPublish": "يمكنك إضافة الصور بعد النشر",
+    "wizard": {
+      "step1": "٠١",
+      "step2": "٠٢",
+      "step3": "٠٣",
+      "step4": "٠٤",
+      "basics": "الأساسيات",
+      "amenitiesArea": "التفاصيل",
+      "location": "الموقع",
+      "publish": "النشر"
+    },
+    "backToDashboard": "رجوع للوحة التحكم",
+    "fourSteps": "أربع خطوات سريعة",
+    "readyToPublish": "جاهز للنشر",
+    "editLater": "يمكنك تعديل أي شيء لاحقاً.",
+    "summary": "ملخص",
+    "pinLocation": "حدد موقع الأرض",
+    "pinHint": "اضغط على الخريطة لوضع الدبوس، ثم ارسم الحدود (اختياري).",
+    "addPhoto": "أضف صورة",
+    "previous": "السابق",
+    "next": "التالي"
   },
   "BookingStatus": {
     "title": "حالة طلب الحجز",
     "land": "الأرض",
     "dates": "التواريخ",
-    "status": "الحالة"
+    "status": "الحالة",
+    "renter": "المستأجر",
+    "pricePerDay": "السعر / يوم",
+    "waitingOwner": "بانتظار موافقة المالك",
+    "approved": "تمت الموافقة على حجزك",
+    "waitingDesc": "عادةً يستجيب المالك خلال ساعتين.",
+    "approvedDesc": "تواصل مع المالك عبر واتساب لإكمال التفاصيل.",
+    "step": {
+      "submitted": "تم الإرسال",
+      "review": "قيد المراجعة",
+      "decision": "قرار المالك"
+    },
+    "createdAt": "تاريخ الطلب",
+    "renterName": "المستأجر"
   },
   "Common": {
     "loading": "جارٍ التحميل...",
@@ -131,6 +225,9 @@
     "edit": "تعديل",
     "delete": "حذف",
     "back": "رجوع",
-    "currency": "د.أ"
+    "backToResults": "رجوع للنتائج",
+    "currency": "د.أ",
+    "listMyLand": "اعرض أرضك",
+    "signIn": "تسجيل دخول"
   }
 }

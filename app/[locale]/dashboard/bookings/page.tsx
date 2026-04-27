@@ -1,7 +1,10 @@
-import { setRequestLocale, getTranslations } from "next-intl/server";
-import { getCurrentOwner } from "@/lib/auth/current-user";
-import { createAdmin } from "@/lib/supabase/server";
-import DecideButtons from "@/components/Dashboard/DecideButtons";
+import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { getCurrentOwner } from '@/lib/auth/current-user';
+import { createAdmin } from '@/lib/supabase/server';
+import { differenceInDays, parseISO } from 'date-fns';
+import DecideButtons from '@/components/Dashboard/DecideButtons';
+import StatusPill from '@/components/UI/StatusPill';
+import Icon from '@/components/UI/Icon';
 
 type Booking = {
   id: string;
@@ -9,9 +12,10 @@ type Booking = {
   renter_phone: string;
   start_date: string;
   end_date: string;
-  status: string;
+  status: 'requested' | 'approved' | 'rejected' | 'cancelled';
   created_at: string;
   listing_name: string;
+  listing_price: number;
 };
 
 export default async function BookingsPage({
@@ -25,69 +29,95 @@ export default async function BookingsPage({
   const owner = (await getCurrentOwner())!;
   const admin = createAdmin();
 
-  // Get all listing ids for this owner
   const { data: ownerListings } = await admin
-    .from("listings")
-    .select("id, name")
-    .eq("owner_id", owner.id) as { data: Array<{ id: string; name: string }> | null };
+    .from('listings')
+    .select('id, name, daily_price_jod')
+    .eq('owner_id', owner.id) as { data: Array<{ id: string; name: string; daily_price_jod: number }> | null };
 
   const listingIds = (ownerListings ?? []).map((l) => l.id);
-  const listingNameMap = Object.fromEntries((ownerListings ?? []).map((l) => [l.id, l.name]));
+  const listingMap = Object.fromEntries((ownerListings ?? []).map((l) => [l.id, l]));
 
   let bookings: Booking[] = [];
   if (listingIds.length > 0) {
     const { data } = await admin
-      .from("bookings")
-      .select("id, listing_id, renter_name, renter_phone, start_date, end_date, status, created_at")
-      .in("listing_id", listingIds)
-      .order("created_at", { ascending: false }) as { data: Array<{
+      .from('bookings')
+      .select('id, listing_id, renter_name, renter_phone, start_date, end_date, status, created_at')
+      .in('listing_id', listingIds)
+      .order('created_at', { ascending: false }) as { data: Array<{
         id: string; listing_id: string; renter_name: string; renter_phone: string;
         start_date: string; end_date: string; status: string; created_at: string;
       }> | null };
     bookings = (data ?? []).map((b) => ({
       ...b,
-      listing_name: listingNameMap[b.listing_id] ?? "—",
+      status: b.status as Booking['status'],
+      listing_name: listingMap[b.listing_id]?.name ?? '—',
+      listing_price: listingMap[b.listing_id]?.daily_price_jod ?? 0,
     }));
   }
 
-  const statusColor: Record<string, string> = {
-    requested: "bg-amber-100 text-amber-800",
-    approved: "bg-emerald-100 text-emerald-800",
-    rejected: "bg-stone-100 text-stone-600",
-    cancelled: "bg-stone-100 text-stone-400",
-  };
+  const sectionHeadingStyle: React.CSSProperties = { fontFamily: 'var(--font-mono)', color: 'var(--stone)' };
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{t("Dashboard.incomingRequests")}</h1>
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-bold" style={{ color: 'var(--ink)' }}>{t('Dashboard.incomingRequests')}</h1>
+        <p className="text-sm" style={{ color: 'var(--stone)' }}>{t('Dashboard.urgency.subtitle')}</p>
+      </div>
+
       {bookings.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-stone-300 bg-white p-8 text-center text-stone-500">
-          {t("Dashboard.noRequests")}
-        </p>
+        <div className="rounded-lg border-2 border-dashed p-10 text-center" style={{ borderColor: 'var(--line-2)' }}>
+          <Icon name="calendar" size={40} className="mx-auto mb-3 opacity-20" />
+          <p style={{ color: 'var(--stone)' }}>{t('Dashboard.noRequests')}</p>
+        </div>
       ) : (
-        <ul className="space-y-2">
-          {bookings.map((b) => (
-            <li key={b.id} className="rounded-lg border border-stone-200 bg-white p-4">
-              <div className="flex flex-wrap items-start gap-3 justify-between">
-                <div className="space-y-0.5">
-                  <p className="font-medium">{b.listing_name}</p>
-                  <p className="text-sm text-stone-600">
-                    {b.renter_name} · <span dir="ltr">{b.renter_phone}</span>
-                  </p>
-                  <p className="text-xs text-stone-400">
-                    <span dir="ltr">{b.start_date} → {b.end_date}</span>
-                  </p>
+        <div className="space-y-2">
+          {bookings.map((b) => {
+            const days = differenceInDays(parseISO(b.end_date), parseISO(b.start_date)) + 1;
+            const totalPrice = days * b.listing_price;
+
+            return (
+              <div
+                key={b.id}
+                className="rounded-lg p-4 flex flex-wrap items-center gap-4"
+                style={{ background: 'var(--paper)', border: '1px solid var(--line)' }}
+              >
+                <div className="flex-1 min-w-[200px] space-y-0.5">
+                  <div className="font-semibold" style={{ color: 'var(--ink)' }}>{b.listing_name}</div>
+                  <div className="text-xs" style={{ color: 'var(--stone)' }}>
+                    {b.renter_name} · <span dir="ltr" className="num">{b.renter_phone}</span>
+                  </div>
+                  <div className="text-xs num mt-0.5" dir="ltr" style={{ color: 'var(--stone-2)' }}>
+                    {b.start_date} → {b.end_date}
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className={`rounded-full px-2 py-0.5 text-xs ${statusColor[b.status] ?? "bg-stone-100"}`}>
-                    {t(`Booking.status.${b.status as "requested"}` as any)}
-                  </span>
-                  {b.status === "requested" && <DecideButtons bookingId={b.id} />}
+                <div className="text-end shrink-0">
+                  <div className="num font-bold" style={{ color: 'var(--ink)' }}>
+                    {totalPrice} <span className="text-xs" style={{ color: 'var(--stone)' }}>{t('Listing.perDayShort')}</span>
+                  </div>
+                  <div className="text-[10px]" style={{ color: 'var(--stone)' }}>
+                    {b.listing_price} × {days}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <StatusPill status={b.status} variant="ticker" />
+                  {b.status === 'requested' && <DecideButtons bookingId={b.id} />}
+                  {b.status === 'approved' && (
+                    <a
+                      href={`https://wa.me/${b.renter_phone.replace(/\D/g, '')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-white"
+                      style={{ background: 'var(--moss)' }}
+                    >
+                      <Icon name="whatsapp" size={13} />
+                      WhatsApp
+                    </a>
+                  )}
                 </div>
               </div>
-            </li>
-          ))}
-        </ul>
+            );
+          })}
+        </div>
       )}
     </div>
   );

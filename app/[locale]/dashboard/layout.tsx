@@ -1,8 +1,7 @@
-import { redirect } from "@/i18n/navigation";
-import { setRequestLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { getCurrentOwner } from "@/lib/auth/current-user";
-import LogoutButton from "./LogoutButton";
+import { redirect } from '@/i18n/navigation';
+import { setRequestLocale } from 'next-intl/server';
+import { getCurrentOwner } from '@/lib/auth/current-user';
+import TopNav from '@/components/UI/TopNav';
 
 export default async function DashboardLayout({
   children,
@@ -15,35 +14,13 @@ export default async function DashboardLayout({
   setRequestLocale(locale);
   const owner = await getCurrentOwner();
   if (!owner) {
-    redirect({ href: "/login", locale });
+    redirect({ href: '/login', locale });
   }
-  const t = await getTranslations();
 
   return (
-    <div className="flex-1 flex flex-col">
-      <header className="border-b border-stone-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="font-bold text-xl text-emerald-700">
-            {t("App.name")}
-          </Link>
-          <nav className="flex items-center gap-4 text-sm">
-            <Link href="/dashboard" className="text-stone-700 hover:text-stone-900">
-              {t("Dashboard.myListings")}
-            </Link>
-            <Link
-              href="/dashboard/bookings"
-              className="text-stone-700 hover:text-stone-900"
-            >
-              {t("Dashboard.incomingRequests")}
-            </Link>
-            <span className="text-stone-400 hidden sm:inline" dir="ltr">
-              {owner!.phone}
-            </span>
-            <LogoutButton />
-          </nav>
-        </div>
-      </header>
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-8">
+    <div className="flex-1 flex flex-col" style={{ background: 'var(--cream)', minHeight: '100vh' }}>
+      <TopNav role="owner" ownerPhone={owner!.phone} />
+      <main className="flex-1 mx-auto w-full max-w-[1400px] px-5 py-8">
         {children}
       </main>
     </div>
