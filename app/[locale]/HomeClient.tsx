@@ -19,9 +19,9 @@ export default function HomeClient({ listings }: HomeClientProps) {
   }
 
   return (
-    <div className="flex-1 flex flex-col md:flex-row gap-0 overflow-hidden">
-      {/* Map panel — takes 60% on md+ */}
-      <div className="w-full md:w-[60%] h-[400px] md:h-full relative">
+    <div className="flex flex-col md:flex-row w-full">
+      {/* Map panel */}
+      <div className="w-full md:w-[60%] h-[50vh] md:h-[calc(100vh-140px)] md:sticky md:top-0">
         <MapView
           listings={listings}
           onSelectListing={handleSelectListing}
@@ -29,8 +29,8 @@ export default function HomeClient({ listings }: HomeClientProps) {
         />
       </div>
 
-      {/* Listings panel — takes 40% on md+ */}
-      <div className="w-full md:w-[40%] flex flex-col overflow-y-auto border-s border-stone-200 bg-stone-50">
+      {/* Listings panel */}
+      <div className="w-full md:w-[40%] min-h-[300px] flex flex-col overflow-y-auto border-s border-stone-200 bg-white">
         {listings.length === 0 ? (
           <div className="flex-1 flex items-center justify-center text-stone-400 text-sm p-8 text-center">
             {t("noResults")}

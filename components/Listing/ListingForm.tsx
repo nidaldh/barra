@@ -4,7 +4,7 @@ import { useState, useTransition, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createListing, updateListing } from "@/app/actions/listings";
-import { PinPicker, PolygonDraw } from "@/components/Map";
+import { CombinedMapPicker } from "@/components/Map";
 import AmenityPicker from "./AmenityPicker";
 import PhotoUploader from "./PhotoUploader";
 import type { Database } from "@/lib/supabase/types";
@@ -230,24 +230,14 @@ export default function ListingForm({
         <AmenityPicker value={amenities} onChange={setAmenities} />
       </div>
 
-      {/* Pin picker */}
+      {/* Combined map: pin + polygon */}
       <div>
-        <label className={labelClass}>{t("pin")}</label>
-        <PinPicker value={pin} onChange={setPin} />
-        {pin && (
-          <p className="mt-1 text-xs text-stone-500">
-            {pin.lat.toFixed(6)}, {pin.lng.toFixed(6)}
-          </p>
-        )}
-      </div>
-
-      {/* Polygon draw */}
-      <div>
-        <label className={labelClass}>{t("polygon")}</label>
-        <PolygonDraw
-          value={boundary}
-          onChange={setBoundary}
-          center={pin ?? undefined}
+        <label className={labelClass}>الموقع والحدود</label>
+        <CombinedMapPicker
+          pin={pin}
+          onPinChange={setPin}
+          boundary={boundary}
+          onBoundaryChange={setBoundary}
         />
       </div>
 

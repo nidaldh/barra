@@ -39,9 +39,9 @@ export default async function HomePage({
   });
 
   return (
-    <main className="flex-1 flex flex-col h-full overflow-hidden">
+    <main className="flex-1 flex flex-col bg-stone-50">
       {/* Header */}
-      <header className="border-b border-stone-200 bg-white shrink-0">
+      <header className="border-b border-stone-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
           <Link href="/" className="font-bold text-xl text-emerald-700">
             {t("App.name")}
@@ -61,13 +61,13 @@ export default async function HomePage({
       </header>
 
       {/* Title + subtitle */}
-      <div className="shrink-0 mx-auto max-w-6xl w-full px-4 pt-5 pb-2">
+      <div className="mx-auto max-w-6xl w-full px-4 pt-5 pb-2 bg-stone-50">
         <h1 className="text-2xl font-bold mb-1">{t("Home.title")}</h1>
         <p className="text-stone-600 text-sm">{t("Home.subtitle")}</p>
       </div>
 
       {/* Filter bar */}
-      <div className="shrink-0">
+      <div>
         <FilterBar
           initialCity={cityParam ?? ""}
           initialPriceMin={priceMinParam ?? ""}
@@ -77,8 +77,8 @@ export default async function HomePage({
         />
       </div>
 
-      {/* Main split layout — fills remaining height */}
-      <div className="flex-1 mx-auto max-w-6xl w-full overflow-hidden flex flex-col">
+      {/* Main split layout */}
+      <div className="mx-auto max-w-6xl w-full">
         <HomeClient listings={listings} />
       </div>
     </main>
