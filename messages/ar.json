@@ -9,7 +9,8 @@
     "dashboard": "لوحة التحكم",
     "login": "تسجيل دخول",
     "logout": "تسجيل خروج",
-    "switchToEnglish": "English"
+    "switchToEnglish": "English",
+    "switchLang": "English"
   },
   "Home": {
     "title": "أراضٍ متاحة على الخريطة",
@@ -58,7 +59,8 @@
     "errors": {
       "datesUnavailable": "هذه التواريخ محجوزة. اختر تواريخ أخرى.",
       "invalidPhone": "رقم الهاتف غير صحيح",
-      "required": "هذا الحقل مطلوب"
+      "required": "هذا الحقل مطلوب",
+      "general": "حدث خطأ. حاول مجدداً."
     },
     "status": {
       "requested": "بانتظار الموافقة",

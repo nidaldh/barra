@@ -9,7 +9,8 @@
     "dashboard": "Dashboard",
     "login": "Sign in",
     "logout": "Sign out",
-    "switchToEnglish": "العربية"
+    "switchToEnglish": "العربية",
+    "switchLang": "العربية"
   },
   "Home": {
     "title": "Available lands on the map",
@@ -58,7 +59,8 @@
     "errors": {
       "datesUnavailable": "These dates are already booked. Pick different dates.",
       "invalidPhone": "Invalid phone number",
-      "required": "This field is required"
+      "required": "This field is required",
+      "general": "Something went wrong. Please try again."
     },
     "status": {
       "requested": "Pending approval",
